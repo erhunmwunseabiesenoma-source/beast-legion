@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beast Legion | RPG</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#0b0b16;
+color:#eee;
+font-family:Arial,sans-serif;
+padding-bottom:70px;
+}
+
+header{
+background:#171528;
+padding:20px;
+border-bottom:1px solid #393052;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{color:#e9ad45;font-size:23px;font-weight:bold}
+.subtitle{font-size:11px;color:#aaa;margin-top:5px}
+
+.player{
+padding:20px;
+background:linear-gradient(130deg,#251a40,#111321);
+margin:15px;
+border-radius:15px;
+border:1px solid #63418b;
+}
+
+.player h2{color:#f2c16b;margin-bottom:8px}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:18px;
+}
+
+.stat{
+background:#211e32;
+padding:12px 5px;
+text-align:center;
+border-radius:9px;
+font-size:12px;
+}
+
+.stat strong{
+display:block;
+color:#e9ad45;
+font-size:17px;
+margin-bottom:5px;
+}
+
+.progress{
+height:8px;
+background:#393047;
+border-radius:10px;
+margin-top:12px;
+overflow:hidden;
+}
+
+.progress div{
+background:#e9ad45;
+height:100%;
+width:15%;
+}
+
+.container{padding:15px}
+
+.section-title{
+font-size:19px;
+margin:20px 0 12px;
+color:#e9ad45;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.card{
+background:#19182a;
+border:1px solid #353047;
+border-radius:12px;
+padding:15px;
+}
+
+.beast{
+text-align:center;
+font-size:48px;
+padding:12px;
+}
+
+.card h3{font-size:15px;margin-bottom:7px}
+.card p{font-size:12px;color:#aaa;line-height:1.6}
+
+button{
+background:#a66b29;
+color:white;
+border:none;
+padding:11px;
+border-radius:7px;
+margin-top:12px;
+font-weight:bold;
+width:100%;
+cursor:pointer;
+}
+
+button:active{transform:scale(.97)}
+
+.secondary{background:#39304e}
+
+nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#171528;
+display:flex;
+justify-content:space-around;
+padding:12px 2px;
+border-top:1px solid #493956;
+z-index:5;
+}
+
+nav button{
+background:none;
+padding:5px;
+margin:0;
+font-size:11px;
+width:auto;
+}
+
+.hidden{display:none}
+
+.notice{
+background:#211d32;
+padding:14px;
+border-radius:10px;
+border-left:3px solid #e9ad45;
+margin-top:12px;
+font-size:13px;
+line-height:1.5;
+}
+
+footer{
+text-align:center;
+color:#777;
+font-size:11px;
+padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">🐉 BEAST LEGION</div>
+<div class="subtitle">RISE. HUNT. CONQUER.</div>
+</div>
+<div>⚔️ RPG</div>
+</header>
+
+<section class="player">
+<h2 id="playerName">LEGION WARRIOR</h2>
+<p>🏆 Rank: <span id="rank">Bronze</span></p>
+
+<div class="stats">
+<div class="stat"><strong id="level">1</strong
