@@ -3,160 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beast Legion | RPG</title>
+<title>BEAST LEGION</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#0b0b16;
-color:#eee;
-font-family:Arial,sans-serif;
-padding-bottom:70px;
+:root {
+  --bg:#090b13;
+  --panel:#151a29;
+  --gold:#f4bd54;
+  --purple:#a855f7;
+  --green:#38d996;
+  --red:#ef5350;
+  --text:#f4f2fa;
+  --muted:#9298aa;
 }
 
-header{
-background:#171528;
-padding:20px;
-border-bottom:1px solid #393052;
-display:flex;
-justify-content:space-between;
-align-items:center;
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
-.logo{color:#e9ad45;font-size:23px;font-weight:bold}
-.subtitle{font-size:11px;color:#aaa;margin-top:5px}
-
-.player{
-padding:20px;
-background:linear-gradient(130deg,#251a40,#111321);
-margin:15px;
-border-radius:15px;
-border:1px solid #63418b;
+header {
+  background:linear-gradient(120deg,#21143b,#111827);
+  padding:20px;
+  border-bottom:1px solid #39304e;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
-.player h2{color:#f2c16b;margin-bottom:8px}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-margin-top:18px;
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:3px;
 }
 
-.stat{
-background:#211e32;
-padding:12px 5px;
-text-align:center;
-border-radius:9px;
-font-size:12px;
+.subtitle {
+  color:#aaa;
+  font-size:11px;
+  margin-top:5px;
+  letter-spacing:2px;
 }
 
-.stat strong{
-display:block;
-color:#e9ad45;
-font-size:17px;
-margin-bottom:5px;
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:15px;
 }
 
-.progress{
-height:8px;
-background:#393047;
-border-radius:10px;
-margin-top:12px;
-overflow:hidden;
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:18px;
 }
 
-.progress div{
-background:#e9ad45;
-height:100%;
-width:15%;
+.stat {
+  background:var(--panel);
+  padding:15px 8px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #282e40;
 }
 
-.container{padding:15px}
-
-.section-title{
-font-size:19px;
-margin:20px 0 12px;
-color:#e9ad45;
+.stat small {color:var(--muted)}
+.stat strong {
+  display:block;
+  margin-top:7px;
+  color:var(--gold);
+  font-size:18px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
+.profile {
+  background:linear-gradient(120deg,#252044,#151b2b);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  border:1px solid #40365c;
 }
 
-.card{
-background:#19182a;
-border:1px solid #353047;
-border-radius:12px;
-padding:15px;
+.profile h2 {color:var(--gold)}
+.profile p {color:#aaa;margin-top:7px;font-size:13px}
+
+.progress {
+  height:9px;
+  background:#303447;
+  border-radius:20px;
+  margin-top:12px;
+  overflow:hidden;
 }
 
-.beast{
-text-align:center;
-font-size:48px;
-padding:12px;
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#a855f7,#f4bd54);
+  width:0%;
 }
 
-.card h3{font-size:15px;margin-bottom:7px}
-.card p{font-size:12px;color:#aaa;line-height:1.6}
-
-button{
-background:#a66b29;
-color:white;
-border:none;
-padding:11px;
-border-radius:7px;
-margin-top:12px;
-font-weight:bold;
-width:100%;
-cursor:pointer;
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 0 18px;
 }
 
-button:active{transform:scale(.97)}
-
-.secondary{background:#39304e}
-
-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:#171528;
-display:flex;
-justify-content:space-around;
-padding:12px 2px;
-border-top:1px solid #493956;
-z-index:5;
+nav button {
+  background:#1b2030;
+  color:white;
+  border:1px solid #343b50;
+  padding:12px 15px;
+  border-radius:9px;
+  white-space:nowrap;
+  cursor:pointer;
 }
 
-nav button{
-background:none;
-padding:5px;
-margin:0;
-font-size:11px;
-width:auto;
+nav button.active {
+  background:#6d36a8;
+  border-color:var(--purple);
 }
 
-.hidden{display:none}
+.section {display:none}
+.section.active {display:block}
 
-.notice{
-background:#211d32;
-padding:14px;
-border-radius:10px;
-border-left:3px solid #e9ad45;
-margin-top:12px;
-font-size:13px;
-line-height:1.5;
+.title {
+  font-size:21px;
+  margin:12px 0 15px;
+  color:var(--gold);
 }
 
-footer{
-text-align:center;
-color:#777;
-font-size:11px;
-padding:30px;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid #30364b;
+  padding:17px;
+  border-radius:13px;
+  text-align:center;
+}
+
+.beast-icon {
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.card h3 {margin-bottom:7px}
+.card p {
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0;
+}
+
+button.action {
+  background:linear-gradient(100deg,#7040b5,#a855f7);
+  color:white;
+  padding:10px 13px;
+  border:0;
+  border-radius:8px;
+  margin-top:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button.gold {
+  background:linear-gradient(100deg,#b47b20,#f4bd54);
+  color:#17120a;
+}
+
+button.danger {background:#a83232}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid #30364b;
+  border-radius:13px;
+  padding:17px;
+  margin-bottom:14px;
+}
+
+.panel p {color:#b1b5c4;margin-top:8px;font-size:13px}
+
+.item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #30364b;
+  font-size:14px;
+}
+
+.log {
+  background:#090d17;
+  border:1px solid #30364b;
+  border-radius:10px;
+  padding:15px;
+  margin-top:15px;
+  min-height:100px;
+  color:#b9c2d8;
+  font-size:13px;
+  line-height:1.8;
+  max-height:220px;
+  overflow:auto;
+}
+
+.badge {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  color:#656b7d;
+  padding:35px 10px;
+  font-size:12px;
+}
+
+input {
+  width:100%;
+  background:#0b1020;
+  color:white;
+  border:1px solid #424961;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+@media(max-width:500px) {
+  .stats {grid-template-columns:repeat(3,1fr)}
+  .stat strong {font-size:15px}
+  .logo {font-size:21px}
 }
 </style>
 </head>
@@ -164,16 +250,683 @@ padding:30px;
 <body>
 
 <header>
-<div>
-<div class="logo">🐉 BEAST LEGION</div>
-<div class="subtitle">RISE. HUNT. CONQUER.</div>
-</div>
-<div>⚔️ RPG</div>
+  <div class="logo">🐉 BEAST LEGION</div>
+  <div class="subtitle">COLLECT • EVOLVE • CONQUER</div>
 </header>
 
-<section class="player">
-<h2 id="playerName">LEGION WARRIOR</h2>
-<p>🏆 Rank: <span id="rank">Bronze</span></p>
+<div class="container">
 
 <div class="stats">
-<div class="stat"><strong id="level">1</strong
+  <div class="stat">
+    <small>🪙 COINS</small>
+    <strong id="coins">0</strong>
+  </div>
+  <div class="stat">
+    <small>💎 CRYSTALS</small>
+    <strong id="crystals">0</strong>
+  </div>
+  <div class="stat">
+    <small>🐉 BEASTS</small>
+    <strong id="beastCount">0</strong>
+  </div>
+</div>
+
+<div class="profile">
+  <h2 id="playerName">LEGION WARRIOR</h2>
+  <p id="playerRank">Bronze Rank • Level 1</p>
+  <p id="xpText">0 / 100 XP</p>
+  <div class="progress"><div id="xpBar"></div></div>
+  <p id="playerTitle">A new legend begins...</p>
+</div>
+
+<nav>
+  <button class="active" onclick="showTab('home',this)">🏠 Home</button>
+  <button onclick="showTab('beasts',this)">🐉 Beasts</button>
+  <button onclick="showTab('quests',this)">🗺️ Quests</button>
+  <button onclick="showTab('battle',this)">⚔️ Battle</button>
+  <button onclick="showTab('merge',this)">🧬 Merge</button>
+  <button onclick="showTab('tournament',this)">🏆 Tournament</button>
+  <button onclick="showTab('shop',this)">🛒 Shop</button>
+  <button onclick="showTab('inventory',this)">🎒 Inventory</button>
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="section active">
+
+<h2 class="title">🏰 LEGION HEADQUARTERS</h2>
+
+<div class="panel">
+  <h3>Welcome to the Legion!</h3>
+  <p>Your journey begins here. Build your army, discover powerful beasts and rise through the ten ranks.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="beast-icon">🔥</div>
+    <h3>Explore</h3>
+    <p>Discover wild beasts and rare creatures.</p>
+  </div>
+
+  <div class="card">
+    <div class="beast-icon">⚔️</div>
+    <h3>Fight</h3>
+    <p>Challenge opponents and earn XP.</p>
+  </div>
+
+  <div class="card">
+    <div class="beast-icon">🧬</div>
+    <h3>Evolution</h3>
+    <p>Develop your beasts into stronger forms.</p>
+  </div>
+
+  <div class="card">
+    <div class="beast-icon">🏆</div>
+    <h3>Championship</h3>
+    <p>Compete for legendary rewards.</p>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:18px">
+  <h3>📜 LEGION ANNOUNCEMENT</h3>
+  <p id="announcement">The gates have opened. Your legend starts now!</p>
+</div>
+
+<div class="panel">
+  <h3>📖 ADVENTURE LOG</h3>
+  <div class="log" id="log">The Legion awakens...</div>
+</div>
+
+</section>
+
+<!-- BEASTS -->
+
+<section id="beasts" class="section">
+
+<h2 class="title">🐉 YOUR BEAST COLLECTION</h2>
+
+<div id="beastList" class="grid"></div>
+
+<div class="panel" style="margin-top:15px">
+  <h3>🌲 WILD FOREST</h3>
+  <p>Explore the forest to encounter mysterious beasts.</p>
+  <button class="action gold" onclick="explore()">EXPLORE FOREST</button>
+</div>
+
+</section>
+
+<!-- QUESTS -->
+
+<section id="quests" class="section">
+
+<h2 class="title">🗺️ QUEST BOARD</h2>
+
+<div class="panel">
+  <h3>🌲 Forest Expedition</h3>
+  <p>Explore the mysterious forest and discover its secrets.</p>
+  <button class="action" onclick="quest('forest')">START QUEST</button>
+</div>
+
+<div class="panel">
+  <h3>⛰️ Mountain Challenge</h3>
+  <p>Test your strength against the mountain's guardians.</p>
+  <button class="action" onclick="quest('mountain')">START QUEST</button>
+</div>
+
+<div class="panel">
+  <h3>🌋 Volcanic Expedition</h3>
+  <p>Enter the volcanic region and claim its treasures.</p>
+  <button class="action" onclick="quest('volcano')">START QUEST</button>
+</div>
+
+</section>
+
+<!-- BATTLE -->
+
+<section id="battle" class="section">
+
+<h2 class="title">⚔️ BATTLE ARENA</h2>
+
+<div class="panel">
+  <h3>⚔️ CHALLENGE THE WILDS</h3>
+  <p>Select a beast from your collection to enter battle.</p>
+  <select id="battleBeast" style="width:100%;padding:12px;margin-top:12px;background:#101626;color:white;border-radius:8px"></select>
+  <button class="action gold" onclick="battle()">ENTER BATTLE</button>
+</div>
+
+<div class="panel">
+  <h3>🏟️ ARENA COMMENTARY</h3>
+  <div class="log" id="battleLog">The arena awaits its next champion...</div>
+</div>
+
+</section>
+
+<!-- MERGE -->
+
+<section id="merge" class="section">
+
+<h2 class="title">🧬 BEAST FUSION CHAMBER</h2>
+
+<div class="panel">
+  <h3>⚡ THE ANCIENT FUSION RITUAL</h3>
+  <p>Merge two beasts into a new, more powerful creature.</p>
+  <p>Required item: <b style="color:var(--gold)">Ancient Fusion Core</b></p>
+  <p>Price: <b>500,000 Coins</b></p>
+  <p>Both beasts must belong to you. The two original beasts will be consumed.</p>
+  <button class="action gold" onclick="buyCore()">BUY FUSION CORE</button>
+</div>
+
+<div class="panel">
+  <h3>Choose your beasts</h3>
+  <select id="mergeOne" style="width:100%;padding:12px;background:#101626;color:white;border-radius:8px"></select>
+  <select id="mergeTwo" style="width:100%;padding:12px;background:#101626;color:white;border-radius:8px;margin-top:10px"></select>
+  <button class="action" onclick="mergeBeasts()">INITIATE FUSION</button>
+</div>
+
+</section>
+
+<!-- TOURNAMENT -->
+
+<section id="tournament" class="section">
+
+<h2 class="title">🏆 GRAND TOURNAMENT</h2>
+
+<div class="panel">
+  <h3>📣 CHAMPIONS, STEP FORWARD!</h3>
+  <p>The tournament arena is open.</p>
+  <p>Entry fee: 500 Coins</p>
+  <p>Victory reward: 5,000 Coins + 150 XP</p>
+  <button class="action gold" onclick="joinTournament()">JOIN TOURNAMENT</button>
+</div>
+
+<div class="panel">
+  <h3>🏅 TOURNAMENT RECORD</h3>
+  <p id="tournamentRecord">No tournament victories yet.</p>
+</div>
+
+</section>
+
+<!-- SHOP -->
+
+<section id="shop" class="section">
+
+<h2 class="title">🛒 LEGENDARY MARKET</h2>
+
+<div id="shopItems"></div>
+
+</section>
+
+<!-- INVENTORY -->
+
+<section id="inventory" class="section">
+
+<h2 class="title">🎒 ITEM INVENTORY</h2>
+
+<div class="panel" id="inventoryList"></div>
+
+</section>
+
+<footer>
+  BEAST LEGION © 2026<br>
+  THE LEGION NEVER FALLS.
+</footer>
+
+</div>
+
+<script>
+
+const RANKS = [
+"Bronze","Silver","Gold","Platinum","Diamond",
+"Master","Grandmaster","Mythic","Cosmic","Multiversal"
+];
+
+const TIER = ["C","B","A","S","SS","SSS"];
+
+const STARTERS = [
+{name:"Embercub",emoji:"🔥",power:120,tier:"C"},
+{name:"Ripplefin",emoji:"🌊",power:110,tier:"C"},
+{name:"Mossback",emoji:"🌿",power:130,tier:"C"}
+];
+
+const WILD = [
+{name:"Shadowfang",emoji:"🐺",power:180,tier:"B"},
+{name:"Thunderhorn",emoji:"⚡",power:240,tier:"A"},
+{name:"Frostwing",emoji:"❄️",power:300,tier:"A"},
+{name:"Infernal Drake",emoji:"🐲",power:450,tier:"S"},
+{name:"Void Reaper",emoji:"👹",power:650,tier:"SS"},
+{name:"Celestial Titan",emoji:"🌌",power:1000,tier:"SSS"}
+];
+
+const state = {
+  coins:5000,
+  crystals:100,
+  level:1,
+  xp:0,
+  beasts:[],
+  inventory:{},
+  core:false,
+  wins:0,
+  quests:0,
+  name:"LEGION WARRIOR"
+};
+
+let game = loadGame();
+
+function loadGame(){
+  try{
+    const saved=localStorage.getItem("beastLegion");
+    return saved ? {...state,...JSON.parse(saved)} : {...state};
+  }catch(e){
+    return {...state};
+  }
+}
+
+function save(){
+  localStorage.setItem("beastLegion",JSON.stringify(game));
+  update();
+}
+
+function log(message){
+  const box=document.getElementById("log");
+  box.innerHTML=message+"<br>"+box.innerHTML;
+}
+
+function battleMessage(message){
+  const box=document.getElementById("battleLog");
+  box.innerHTML=message+"<br>"+box.innerHTML;
+}
+
+function showTab(id,button){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  button.classList.add("active");
+  render();
+}
+
+function xpNeeded(){
+  return game.level*100;
+}
+
+function gainXP(amount){
+  game.xp+=amount;
+
+  while(game.xp>=xpNeeded() && game.level<300){
+    game.xp-=xpNeeded();
+    game.level++;
+
+    log("🌟 LEVEL UP! You have reached Level "+game.level+"!");
+    document.getElementById("announcement").textContent=
+    "A new level has been reached! The Legion grows stronger.";
+  }
+
+  if(game.level>=300){
+    game.xp=0;
+  }
+}
+
+function update(){
+
+  document.getElementById("coins").textContent=game.coins.toLocaleString();
+  document.getElementById("crystals").textContent=game.crystals.toLocaleString();
+  document.getElementById("beastCount").textContent=game.beasts.length;
+
+  const rankIndex=Math.min(9,Math.floor((game.level-1)/30));
+
+  document.getElementById("playerName").textContent=game.name;
+  document.getElementById("playerRank").textContent=
+  RANKS[rankIndex]+" Rank • Level "+game.level;
+
+  document.getElementById("xpText").textContent=
+  game.xp+" / "+xpNeeded()+" XP";
+
+  document.getElementById("xpBar").style.width=
+  (game.xp/xpNeeded()*100)+"%";
+
+  document.getElementById("playerTitle").textContent=
+  game.level>=300?"THE MULTIVERSAL LEGEND":
+  "Your journey through the ten ranks continues.";
+
+  render();
+
+  localStorage.setItem("beastLegion",JSON.stringify(game));
+}
+
+function chooseStarter(name){
+
+  if(game.beasts.length>0){
+    alert("You already have a starter!");
+    return;
+  }
+
+  const starter=STARTERS.find(b=>b.name===name);
+
+  game.beasts.push({...starter,id:Date.now(),level:1});
+
+  log("🎉 "+name+" has joined your legion!");
+  log("🔥 Your adventure has officially begun!");
+
+  save();
+}
+
+function render(){
+
+  const list=document.getElementById("beastList");
+
+  if(list){
+    list.innerHTML="";
+
+    game.beasts.forEach((b,i)=>{
+      list.innerHTML+=`
+      <div class="card">
+        <div class="beast-icon">${b.emoji}</div>
+        <h3>${b.name}</h3>
+        <span class="badge">${b.tier} TIER</span>
+        <p>Level ${b.level||1}</p>
+        <p>Power: ${b.power}</p>
+        <button class="action" onclick="train(${i})">TRAIN</button>
+      </div>`;
+    });
+
+    if(game.beasts.length===0){
+      list.innerHTML=`
+      <div class="panel">
+        <h3>Choose your first beast!</h3>
+        <p>Your journey begins with one of these three companions.</p>
+        ${STARTERS.map(b=>`
+        <div class="item">
+          ${b.emoji} ${b.name}
+          <button class="action" onclick="chooseStarter('${b.name}')">SELECT</button>
+        </div>`).join("")}
+      </div>`;
+    }
+  }
+
+  const options=game.beasts.map((b,i)=>
+  `<option value="${i}">${b.name} (Power: ${b.power})</option>`).join("");
+
+  ["battleBeast","mergeOne","mergeTwo"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=options;
+  });
+
+  const inv=document.getElementById("inventoryList");
+
+  if(inv){
+    inv.innerHTML=Object.entries(game.inventory).length?
+    Object.entries(game.inventory).map(([name,count])=>
+    `<div class="item"><span>${name}</span><b>x${count}</b></div>`
+    ).join(""):"Your inventory is empty.";
+  }
+
+  const shop=document.getElementById("shopItems");
+
+  if(shop){
+    shop.innerHTML=`
+    <div class="panel">
+      <h3>🧪 Beast Healing Potion</h3>
+      <p>Price: 1,000 Coins</p>
+      <button class="action" onclick="buyItem('Beast Healing Potion',1000)">BUY</button>
+    </div>
+    <div class="panel">
+      <h3>💎 Crystal Pack</h3>
+      <p>Price: 2,000 Coins</p>
+      <button class="action" onclick="buyCrystals()">BUY</button>
+    </div>
+    <div class="panel">
+      <h3>🧬 Ancient Fusion Core</h3>
+      <p>Price: 500,000 Coins</p>
+      <button class="action gold" onclick="buyCore()">BUY</button>
+    </div>`;
+  }
+
+  document.getElementById("tournamentRecord").textContent=
+  "Tournament victories: "+game.wins;
+}
+
+function train(i){
+
+  const b=game.beasts[i];
+
+  if(!b)return;
+
+  if(game.coins<500){
+    alert("You need 500 coins to train!");
+    return;
+  }
+
+  game.coins-=500;
+  b.power+=25;
+  b.level=(b.level||1)+1;
+
+  gainXP(10);
+
+  log("💪 "+b.name+" completed training! Power increased by 25.");
+
+  save();
+}
+
+function explore(){
+
+  if(game.beasts.length===0){
+    alert("Choose a starter first!");
+    return;
+  }
+
+  const encounter=WILD[Math.floor(Math.random()*WILD.length)];
+
+  const found=Math.random()<0.4;
+
+  if(found){
+
+    game.beasts.push({
+      ...encounter,
+      id:Date.now(),
+      level:1
+    });
+
+    log("🌲 A mysterious creature emerges from the trees!");
+    log("🐾 "+encounter.name+" has joined your legion!");
+
+  }else{
+
+    const reward=500+Math.floor(Math.random()*1000);
+    game.coins+=reward;
+    gainXP(15);
+
+    log("🌲 You discovered an abandoned treasure chest!");
+    log("🪙 You found "+reward+" coins!");
+  }
+
+  save();
+}
+
+function quest(type){
+
+  if(game.beasts.length===0){
+    alert("You need a beast before starting a quest.");
+    return;
+  }
+
+  const quests={
+    forest:{name:"Forest Expedition",reward:1500,xp:15},
+    mountain:{name:"Mountain Challenge",reward:3000,xp:25},
+    volcano:{name:"Volcanic Expedition",reward:5000,xp:40}
+  };
+
+  const q=quests[type];
+
+  game.coins+=q.reward;
+  game.quests++;
+  gainXP(q.xp);
+
+  log("🗺️ QUEST COMPLETED: "+q.name);
+  log("🏆 Reward: "+q.reward+" coins and "+q.xp+" XP!");
+
+  save();
+}
+
+function battle(){
+
+  if(game.beasts.length===0){
+    alert("You need a beast to fight.");
+    return;
+  }
+
+  const i=Number(document.getElementById("battleBeast").value);
+  const b=game.beasts[i];
+
+  if(!b)return;
+
+  const enemyPower=Math.floor(80+Math.random()*600);
+
+  battleMessage("⚔️ "+b.name+" enters the arena!");
+  battleMessage("👹 An enemy approaches with "+enemyPower+" power!");
+
+  if(b.power>=enemyPower){
+
+    const reward=1000+Math.floor(Math.random()*2000);
+
+    game.coins+=reward;
+    gainXP(25);
+    game.wins++;
+
+    battleMessage("🔥 VICTORY! "+b.name+" dominates the battlefield!");
+    battleMessage("🏆 Reward: "+reward+" coins and 25 XP!");
+
+  }else{
+
+    game.coins+=100;
+    gainXP(10);
+
+    battleMessage("💨 Your beast retreats from the battlefield!");
+    battleMessage("⚔️ Defeat! You still gained 10 XP.");
+  }
+
+  save();
+}
+
+function buyCore(){
+
+  if(game.core){
+    alert("You already own an Ancient Fusion Core!");
+    return;
+  }
+
+  if(game.coins<500000){
+    alert("You need 500,000 coins!");
+    return;
+  }
+
+  game.coins-=500000;
+  game.core=true;
+
+  game.inventory["Ancient Fusion Core"]=1;
+
+  log("🧬 THE ANCIENT FUSION CORE HAS BEEN ACQUIRED!");
+  log("⚡ The forbidden fusion chamber is now unlocked.");
+
+  save();
+}
+
+function mergeBeasts(){
+
+  if(!game.core){
+    alert("You need an Ancient Fusion Core worth 500,000 coins!");
+    return;
+  }
+
+  if(game.beasts.length<2){
+    alert("You need two beasts to merge!");
+    return;
+  }
+
+  const a=Number(document.getElementById("mergeOne").value);
+  const b=Number(document.getElementById("mergeTwo").value);
+
+  if(a===b){
+    alert("You must select two different beasts!");
+    return;
+  }
+
+  const first=game.beasts[a];
+  const second=game.beasts[b];
+
+  const power=Math.floor((first.power+second.power)*1.4);
+
+  const newBeast={
+    name:"Fusion "+first.name+"-"+second.name,
+    emoji:"🐉",
+    power,
+    tier:"SS",
+    level:1,
+    id:Date.now()
+  };
+
+  log("🌌 THE FUSION CHAMBER AWAKENS!");
+  log("⚡ Two ancient energies collide!");
+  log("🔥 The chamber trembles as their powers combine!");
+  log("🐉 A NEW CREATURE HAS BEEN BORN: "+newBeast.name+"!");
+
+  game.beasts=game.beasts.filter((_,i)=>i!==a&&i!==b);
+  game.beasts.push(newBeast);
+
+  game.core=false;
+  delete game.inventory["Ancient Fusion Core"];
+
+  gainXP(20);
+
+  save();
+
+  alert("FUSION SUCCESSFUL! "+newBeast.name+" has joined your legion.");
+}
+
+function joinTournament(){
+
+  if(game.beasts.length===0){
+    alert("You need a beast to enter!");
+    return;
+  }
+
+  if(game.coins<500){
+    alert("You need 500 coins for entry.");
+    return;
+  }
+
+  game.coins-=500;
+
+  const strongest=Math.max(...game.beasts.map(b=>b.power));
+  const opponent=Math.floor(100+Math.random()*700);
+
+  log("🏆 TOURNAMENT OPEN!");
+  log("📣 A new champion enters the lists!");
+
+  if(strongest>=opponent){
+
+    game.coins+=5000;
+    game.wins++;
+    gainXP(150);
+
+    log("👑 VICTORY! YOUR LEGION CLAIMS THE CHAMPIONSHIP!");
+    log("🏆 Prize: 5,000 coins and 150 XP!");
+
+  }else{
+
+    gainXP(30);
+
+    log("⚔️ Your champion fought bravely but was eliminated!");
+    log("You earned 30 XP for participating.");
+  }
+
+  save();
+}
+
+function buyItem(name,price){
+
+  if(game.coins<price){
+    alert("Insufficient coins!");
+    return;
+  }
+
+  game.coins-=price;
+  game.inventory[name]=(game.invento
